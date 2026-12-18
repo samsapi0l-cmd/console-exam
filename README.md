@@ -1,0 +1,2 @@
+# console-exam
+экзамен
