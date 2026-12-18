@@ -20,8 +20,28 @@ def random_series(seed, min, max, n, m, left, right, one_miss=False):
         else: 
             count = 0
             series = []
+    if count == m and one_miss:
+        series = []
+        for i in range(len(values)):
+            count_2 = 0
+            miss = 0
+            if i + m < len(values):
+                for j in range(m):
+                    cur_val = values[i+j]
+                    if check_in_range(cur_val, left, right):
+                        count_2 += 1
+                        series.append(cur_val)
+                    else: 
+                        miss += 1
+                        if(miss != 2):
+                            count_2 += 1
+                            series.append(cur_val)
+                        else: count_2 = 0; series = []; break
+            else: pass
+            if count_2 == m:
+                index = values.index(series[0])
+                values = values[i:i+m]
+                break
     if len(series) != m or len(series) == 0: index = -1
     swaps = bubble_sort.bubble(values.copy())
     return [values,index,swaps]
-#a = random_series(4, 0, 4, 8, 3, 1, 3, 0)
-#print(''.join(str(x) for x in a[0]) + ' ' + str(a[1]) + ' ' + str(a[2]))
